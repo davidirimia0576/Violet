@@ -106,6 +106,7 @@ struct VioletMainLayout: View {
         TabView {
             HomeView().tabItem { Label("Home", systemImage: "house.fill") }
             DiagnosticsView().tabItem { Label("Diagnostics", systemImage: "waveform.path.ecg") }
+            PackageManagersView().tabItem { Label("Packages", systemImage: "shippingbox") }
             LayoutSettingsView().tabItem { Label("Interface", systemImage: "slider.horizontal.3") }
             AboutView().tabItem { Label("About", systemImage: "info.circle") }
         }
@@ -118,6 +119,7 @@ struct TerminalMainLayout: View {
         TabView {
             TerminalDashboardView().tabItem { Label("Overview", systemImage: "square.grid.2x2") }
             VioletTerminalView().tabItem { Label("Terminal", systemImage: "terminal") }
+            PackageManagersView().tabItem { Label("Packages", systemImage: "shippingbox") }
             DiagnosticsView().tabItem { Label("Diagnostics", systemImage: "waveform.path.ecg") }
             LayoutSettingsView().tabItem { Label("Interface", systemImage: "slider.horizontal.3") }
         }
@@ -130,6 +132,7 @@ struct DopamineMainLayout: View {
         TabView {
             DopamineDashboardView().tabItem { Label("Home", systemImage: "square.grid.2x2.fill") }
             DiagnosticsView().tabItem { Label("Device", systemImage: "iphone") }
+            PackageManagersView().tabItem { Label("Packages", systemImage: "shippingbox") }
             LayoutSettingsView().tabItem { Label("Appearance", systemImage: "paintpalette") }
             AboutView().tabItem { Label("About", systemImage: "info.circle") }
         }
