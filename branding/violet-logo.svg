@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171025"/>
+      <stop offset="1" stop-color="#08070e"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e1c7ff"/>
+      <stop offset=".42" stop-color="#a66bff"/>
+      <stop offset="1" stop-color="#6732d8"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="28" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
+  <path d="M285 245 C350 245 382 270 410 335 L530 615 C544 647 560 647 575 615 L716 282 C736 235 780 218 824 236 C863 252 878 294 860 337 L672 755 C635 837 554 858 492 826 C455 807 434 770 412 721 L222 318 C201 274 235 245 285 245Z" fill="url(#violet)" filter="url(#glow)"/>
+  <path d="M286 245 C349 245 382 270 410 335 L530 615 C544 647 560 647 575 615" fill="none" stroke="#f1e5ff" stroke-opacity=".72" stroke-width="18" stroke-linecap="round"/>
+  <path d="M575 615 L716 282" fill="none" stroke="#d7b6ff" stroke-opacity=".65" stroke-width="16" stroke-linecap="round"/>
+</svg>
