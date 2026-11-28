@@ -25,9 +25,10 @@ jobs:
 
       - name: Create app icon from Violet logo
         run: |
-          python3 -m pip install --user pillow
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip pillow
           mkdir -p Violet/Assets.xcassets/AppIcon.appiconset
-          python3 - <<'PY'
+          .venv/bin/python - <<'PY'
           from PIL import Image, ImageOps
           source = Image.open("violet-logo.png").convert("RGBA")
           icon = ImageOps.fit(source, (1024, 1024), method=Image.Resampling.LANCZOS)
