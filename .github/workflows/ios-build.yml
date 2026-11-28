@@ -23,6 +23,36 @@ jobs:
       - name: Generate Xcode project
         run: xcodegen generate
 
+      - name: Create app icon from Violet logo
+        run: |
+          python3 -m pip install --user cairosvg
+          mkdir -p Violet/Assets.xcassets/AppIcon.appiconset
+          python3 - <<'PY'
+          import cairosvg
+          cairosvg.svg2png(
+              url="branding/violet-logo.svg",
+              write_to="Violet/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+              output_width=1024,
+              output_height=1024,
+          )
+          PY
+          cat > Violet/Assets.xcassets/AppIcon.appiconset/Contents.json <<'JSON'
+          {
+            "images": [
+              {
+                "filename": "AppIcon.png",
+                "idiom": "universal",
+                "platform": "ios",
+                "size": "1024x1024"
+              }
+            ],
+            "info": {
+              "author": "xcode",
+              "version": 1
+            }
+          }
+          JSON
+
       - name: Build unsigned app
         run: |
           xcodebuild \
@@ -32,7 +62,7 @@ jobs:
             -configuration Release \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
-            ASSETCATALOG_COMPILER_APPICON_NAME=
+            ASSETCATALOG_COMPILER_APPICON_NAME=AppIcon
 
       - name: Package unsigned IPA
         run: |
