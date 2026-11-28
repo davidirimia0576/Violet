@@ -5,54 +5,48 @@ struct HomeView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 18) {
-                    VStack(spacing: 8) {
-                        Image(systemName: "circle.hexagongrid.fill")
-                            .font(.system(size: 42))
-                            .foregroundStyle(Color.violetAccent)
-                        Text("Violet")
-                            .font(.largeTitle.bold())
-                            .foregroundStyle(.white)
-                        Text("Device tools, diagnostics and research")
-                            .font(.subheadline)
-                            .foregroundStyle(Color.violetMuted)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 24)
+                    VioletHeader(subtitle: "iOS utility & research")
 
-                    VioletPanel(title: "Device") {
-                        infoRow("Model", DeviceInfo.model)
-                        infoRow("System", "\(DeviceInfo.systemName) \(DeviceInfo.systemVersion)")
-                        infoRow("Name", DeviceInfo.deviceName)
+                    HStack(spacing: 12) {
+                        summaryCard("DEVICE", DeviceInfo.model, "iphone")
+                        summaryCard("iOS VERSION", DeviceInfo.systemVersion, "gearshape")
                     }
 
                     VioletPanel(title: "Project status") {
-                        Label("Interface prototype", systemImage: "checkmark.circle.fill")
-                            .foregroundStyle(.green)
-                        Text("Core system functionality is not implemented. No jailbreak operation is performed.")
-                            .font(.footnote)
-                            .foregroundStyle(Color.violetMuted)
+                        HStack(spacing: 9) {
+                            Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                            Text("Interface prototype ready").font(.subheadline.weight(.semibold)).foregroundStyle(.white)
+                        }
+                        Text("The app is prepared for future integration work, but no jailbreak operation is currently implemented.")
+                            .font(.footnote).foregroundStyle(Color.violetMuted)
                     }
 
-                    VioletPanel(title: "Quick note") {
-                        Text("Violet is a work in progress. Only use components and binaries whose source and origin you trust.")
-                            .font(.footnote)
-                            .foregroundStyle(Color.violetMuted)
+                    VioletPanel(title: "Quick access") {
+                        Label("Read-only device diagnostics", systemImage: "waveform.path.ecg").foregroundStyle(.white)
+                        Label("Three selectable interface styles", systemImage: "paintpalette").foregroundStyle(.white)
+                        Label("Built-in Violet command console", systemImage: "terminal").foregroundStyle(.white)
                     }
+
+                    Text("Only use components and binaries whose source and origin you trust.")
+                        .font(.footnote).foregroundStyle(Color.violetMuted)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .padding()
             }
             .background(Color.violetBackground.ignoresSafeArea())
-            .navigationBarHidden(true)
+            .navigationTitle("Home")
         }
     }
 
-    private func infoRow(_ title: String, _ value: String) -> some View {
-        HStack {
-            Text(title).foregroundStyle(Color.violetMuted)
-            Spacer()
-            Text(value).foregroundStyle(.white)
-                .multilineTextAlignment(.trailing)
+    private func summaryCard(_ title: String, _ value: String, _ icon: String) -> some View {
+        VStack(alignment: .leading, spacing: 9) {
+            Image(systemName: icon).foregroundStyle(Color.violetAccent)
+            Text(title).font(.caption.bold()).tracking(0.7).foregroundStyle(Color.violetMuted)
+            Text(value).font(.headline).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.75)
         }
-        .font(.subheadline)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(15)
+        .background(Color.violetPanel, in: RoundedRectangle(cornerRadius: 19))
+        .overlay(RoundedRectangle(cornerRadius: 19).stroke(Color.violetLine, lineWidth: 1))
     }
 }
