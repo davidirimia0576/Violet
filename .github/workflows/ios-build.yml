@@ -25,16 +25,13 @@ jobs:
 
       - name: Create app icon from Violet logo
         run: |
-          python3 -m pip install --user cairosvg
+          python3 -m pip install --user pillow
           mkdir -p Violet/Assets.xcassets/AppIcon.appiconset
           python3 - <<'PY'
-          import cairosvg
-          cairosvg.svg2png(
-              url="branding/violet-logo.svg",
-              write_to="Violet/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
-              output_width=1024,
-              output_height=1024,
-          )
+          from PIL import Image, ImageOps
+          source = Image.open("violet-logo.png").convert("RGBA")
+          icon = ImageOps.fit(source, (1024, 1024), method=Image.Resampling.LANCZOS)
+          icon.save("Violet/Assets.xcassets/AppIcon.appiconset/AppIcon.png")
           PY
           cat > Violet/Assets.xcassets/AppIcon.appiconset/Contents.json <<'JSON'
           {
