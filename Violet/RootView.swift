@@ -232,9 +232,9 @@ struct DopamineDashboardView: View {
         ZStack {
             LinearGradient(
                 colors: [
-                    Color(red: 0.035, green: 0.32, blue: 0.34),
-                    Color(red: 0.055, green: 0.20, blue: 0.25),
-                    Color(red: 0.035, green: 0.055, blue: 0.10)
+                    Color(red: 0.30, green: 0.10, blue: 0.52),
+                    Color(red: 0.16, green: 0.055, blue: 0.31),
+                    Color(red: 0.045, green: 0.025, blue: 0.09)
                 ],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
@@ -245,7 +245,8 @@ struct DopamineDashboardView: View {
                 VStack(spacing: 22) {
                     VStack(spacing: 9) {
                         ZStack {
-                            Circle().fill(.white.opacity(0.10)).frame(width: 92, height: 92)
+                            Circle().fill(Color.violetAccent.opacity(0.22)).frame(width: 92, height: 92)
+                                .overlay(Circle().stroke(Color.violetAccent.opacity(0.45), lineWidth: 1))
                             Image(systemName: "circle.hexagongrid.fill")
                                 .font(.system(size: 48, weight: .medium))
                                 .foregroundStyle(.white)
@@ -314,8 +315,8 @@ struct DopamineDashboardView: View {
                             .foregroundStyle(.white.opacity(0.92))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 17)
-                            .background(.white.opacity(0.14), in: Capsule())
-                            .overlay(Capsule().stroke(.white.opacity(0.20), lineWidth: 1))
+                            .background(Color.violetAccent.opacity(0.30), in: Capsule())
+                            .overlay(Capsule().stroke(Color.violetAccent.opacity(0.55), lineWidth: 1))
                         }
                         Text("Prototype only • No jailbreak is active")
                             .font(.caption2)
