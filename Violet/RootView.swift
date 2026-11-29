@@ -129,14 +129,8 @@ struct TerminalMainLayout: View {
 
 struct DopamineMainLayout: View {
     var body: some View {
-        TabView {
-            DopamineDashboardView().tabItem { Label("Home", systemImage: "square.grid.2x2.fill") }
-            DiagnosticsView().tabItem { Label("Device", systemImage: "iphone") }
-            PackageManagersView().tabItem { Label("Packages", systemImage: "shippingbox") }
-            LayoutSettingsView().tabItem { Label("Appearance", systemImage: "paintpalette") }
-            AboutView().tabItem { Label("About", systemImage: "info.circle") }
-        }
-        .tint(.violetAccent)
+        DopamineDashboardView()
+            .preferredColorScheme(.dark)
     }
 }
 
@@ -222,51 +216,208 @@ struct TerminalDashboardView: View {
 }
 
 struct DopamineDashboardView: View {
-    private let tiles: [(String, String, String)] = [
-        ("Device information", "Read basic model and iOS details", "iphone"),
-        ("Diagnostics", "View available read-only checks", "waveform.path.ecg"),
-        ("Research status", "Exploit integration is not available yet", "hourglass")
+    @State private var showingSettings = false
+    @State private var showingCredits = false
+    @State private var showingMessage = false
+    @State private var message = ""
+
+    private let menu: [(String, String, String)] = [
+        ("Settings", "Configure Violet options", "gearshape"),
+        ("Restart SpringBoard", "Restart the iOS home screen", "arrow.clockwise"),
+        ("Reboot Userspace", "Restart the userspace environment", "restart"),
+        ("Credits", "Project information", "person.2")
     ]
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 19) {
-                    VioletHeader(subtitle: "Your device, at a glance")
-                    HStack(spacing: 12) {
-                        metric("DEVICE", DeviceInfo.model, "iphone")
-                        metric("iOS", DeviceInfo.systemVersion, "gearshape")
-                    }
-                    ForEach(tiles, id: \.0) { tile in
-                        HStack(spacing: 14) {
-                            Image(systemName: tile.2).font(.title2).foregroundStyle(Color.violetAccent)
-                                .frame(width: 46, height: 46).background(Color.violetAccent.opacity(0.13), in: RoundedRectangle(cornerRadius: 14))
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(tile.0).font(.headline).foregroundStyle(.white)
-                                Text(tile.1).font(.caption).foregroundStyle(Color.violetMuted)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(Color.violetMuted)
+        ZStack {
+            LinearGradient(
+                colors: [
+                    Color(red: 0.035, green: 0.32, blue: 0.34),
+                    Color(red: 0.055, green: 0.20, blue: 0.25),
+                    Color(red: 0.035, green: 0.055, blue: 0.10)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            .ignoresSafeArea()
+
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 22) {
+                    VStack(spacing: 9) {
+                        ZStack {
+                            Circle().fill(.white.opacity(0.10)).frame(width: 92, height: 92)
+                            Image(systemName: "circle.hexagongrid.fill")
+                                .font(.system(size: 48, weight: .medium))
+                                .foregroundStyle(.white)
                         }
-                        .padding(15)
-                        .background(Color.violetPanel, in: RoundedRectangle(cornerRadius: 18))
-                        .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.violetLine, lineWidth: 1))
+                        Text("Violet")
+                            .font(.system(size: 38, weight: .bold, design: .rounded))
+                            .foregroundStyle(.white)
+                        Text("iOS utility & jailbreak research")
+                            .font(.subheadline)
+                            .foregroundStyle(.white.opacity(0.78))
+                        Text("A15  •  iOS \(DeviceInfo.systemVersion)")
+                            .font(.caption.monospaced())
+                            .foregroundStyle(.white.opacity(0.62))
                     }
-                    Text("Violet is a prototype. No jailbreak operation is performed.").font(.footnote).foregroundStyle(Color.violetMuted)
-                }.padding()
+                    .padding(.top, 28)
+
+                    VStack(spacing: 0) {
+                        ForEach(Array(menu.enumerated()), id: \.offset) { index, item in
+                            Button {
+                                handleMenu(item.0)
+                            } label: {
+                                HStack(spacing: 14) {
+                                    Image(systemName: item.2)
+                                        .font(.system(size: 17, weight: .medium))
+                                        .foregroundStyle(.white.opacity(0.92))
+                                        .frame(width: 25)
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text(item.0)
+                                            .font(.system(size: 16, weight: .semibold))
+                                            .foregroundStyle(.white)
+                                        Text(item.1)
+                                            .font(.system(size: 12))
+                                            .foregroundStyle(.white.opacity(0.58))
+                                    }
+                                    Spacer()
+                                    Image(systemName: "chevron.right")
+                                        .font(.system(size: 12, weight: .semibold))
+                                        .foregroundStyle(.white.opacity(0.48))
+                                }
+                                .padding(.horizontal, 17)
+                                .padding(.vertical, 16)
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            if index != menu.count - 1 {
+                                Rectangle()
+                                    .fill(.white.opacity(0.10))
+                                    .frame(height: 1)
+                                    .padding(.leading, 55)
+                            }
+                        }
+                    }
+                    .background(.black.opacity(0.28), in: RoundedRectangle(cornerRadius: 19, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 19).stroke(.white.opacity(0.12), lineWidth: 1))
+
+                    VStack(spacing: 9) {
+                        Button {
+                            message = "The jailbreak engine has not been implemented. Violet is currently an interface prototype and cannot jailbreak this device."
+                            showingMessage = true
+                        } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: "lock")
+                                Text("Jailbreak unavailable")
+                            }
+                            .font(.system(size: 17, weight: .semibold))
+                            .foregroundStyle(.white.opacity(0.92))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 17)
+                            .background(.white.opacity(0.14), in: Capsule())
+                            .overlay(Capsule().stroke(.white.opacity(0.20), lineWidth: 1))
+                        }
+                        Text("Prototype only • No jailbreak is active")
+                            .font(.caption2)
+                            .foregroundStyle(.white.opacity(0.58))
+                    }
+                    .padding(.top, 2)
+                    .padding(.bottom, 30)
+                }
+                .padding(.horizontal, 22)
+                .frame(maxWidth: 520)
+                .frame(maxWidth: .infinity)
             }
-            .background(Color.violetBackground.ignoresSafeArea())
-            .navigationTitle("Dashboard")
+        }
+        .sheet(isPresented: $showingSettings) {
+            DopamineStyleSettings()
+        }
+        .sheet(isPresented: $showingCredits) {
+            NavigationStack {
+                VStack(spacing: 12) {
+                    Image(systemName: "circle.hexagongrid.fill")
+                        .font(.system(size: 48))
+                        .foregroundStyle(Color.violetAccent)
+                    Text("Violet").font(.title.bold())
+                    Text("An independent iOS utility and jailbreak research prototype.")
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.secondary)
+                    Text("Inspired by the compact action-menu layout of jailbreak utilities; not affiliated with Dopamine.")
+                        .font(.footnote)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.secondary)
+                }
+                .padding(30)
+                .navigationTitle("Credits")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Done") { showingCredits = false }
+                    }
+                }
+            }
+            .presentationDetents([.medium])
+        }
+        .alert("Violet", isPresented: $showingMessage) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(message)
         }
     }
 
-    private func metric(_ title: String, _ value: String, _ icon: String) -> some View {
-        VStack(alignment: .leading, spacing: 9) {
-            Image(systemName: icon).foregroundStyle(Color.violetAccent)
-            Text(title).font(.caption.bold()).foregroundStyle(Color.violetMuted)
-            Text(value).font(.headline).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.75)
+    private func handleMenu(_ title: String) {
+        switch title {
+        case "Settings":
+            showingSettings = true
+        case "Credits":
+            showingCredits = true
+        case "Restart SpringBoard", "Reboot Userspace":
+            message = "This action requires a working jailbreak environment. It is disabled in this Violet prototype."
+            showingMessage = true
+        default:
+            break
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(15).background(Color.violetPanel, in: RoundedRectangle(cornerRadius: 18))
+    }
+}
+
+private struct DopamineStyleSettings: View {
+    @Environment(\.dismiss) private var dismiss
+    @AppStorage("violet.dopamine.tweaks") private var tweakInjection = true
+    @AppStorage("violet.dopamine.verbose") private var verboseLogs = false
+    @AppStorage("violet.dopamine.packageManager") private var packageManager = "Sileo"
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Package manager") {
+                    Picker("Preferred manager", selection: $packageManager) {
+                        Text("Sileo").tag("Sileo")
+                        Text("Zebra").tag("Zebra")
+                    }
+                    Text("Preference only. Violet does not install or switch package managers yet.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Section("Jailbreak options") {
+                    Toggle("Tweak injection", isOn: $tweakInjection)
+                    Toggle("Verbose logs", isOn: $verboseLogs)
+                    Text("These are saved interface preferences only; they do not change iOS or enable tweak injection.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Section("Device") {
+                    LabeledContent("Model", value: DeviceInfo.model)
+                    LabeledContent("iOS version", value: DeviceInfo.systemVersion)
+                    LabeledContent("Violet version", value: DeviceInfo.appVersion)
+                }
+            }
+            .navigationTitle("Settings")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") { dismiss() }
+                }
+            }
+        }
     }
 }
