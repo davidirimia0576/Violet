@@ -384,32 +384,76 @@ struct DopamineDashboardView: View {
 private struct DopamineStyleSettings: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage("violet.dopamine.tweaks") private var tweakInjection = true
+    @AppStorage("violet.dopamine.hideStatus") private var hideJailbreakStatus = false
+    @AppStorage("violet.dopamine.safeMode") private var safeMode = false
     @AppStorage("violet.dopamine.verbose") private var verboseLogs = false
+    @AppStorage("violet.dopamine.haptics") private var haptics = true
+    @AppStorage("violet.dopamine.confirmActions") private var confirmActions = true
+    @AppStorage("violet.dopamine.showDeviceInfo") private var showDeviceInfo = true
     @AppStorage("violet.dopamine.packageManager") private var packageManager = "Sileo"
+    @State private var showingResetConfirmation = false
+    @State private var showingInfo = false
 
     var body: some View {
         NavigationStack {
             Form {
-                Section("Package manager") {
+                Section {
                     Picker("Preferred manager", selection: $packageManager) {
                         Text("Sileo").tag("Sileo")
                         Text("Zebra").tag("Zebra")
                     }
-                    Text("Preference only. Violet does not install or switch package managers yet.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    LabeledContent("Current selection", value: packageManager)
+                } header: {
+                    Text("Package manager")
+                } footer: {
+                    Text("This sets Violet's preference only. It does not install, launch, or switch package managers.")
                 }
-                Section("Jailbreak options") {
+
+                Section {
                     Toggle("Tweak injection", isOn: $tweakInjection)
-                    Toggle("Verbose logs", isOn: $verboseLogs)
-                    Text("These are saved interface preferences only; they do not change iOS or enable tweak injection.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    Toggle("Hide jailbreak status", isOn: $hideJailbreakStatus)
+                    Toggle("Safe mode preference", isOn: $safeMode)
+                } header: {
+                    Text("Jailbreak")
+                } footer: {
+                    Text("These are saved UI preferences for a future supported integration. They do not enable injection, hide a jailbreak, or change system security.")
                 }
-                Section("Device") {
-                    LabeledContent("Model", value: DeviceInfo.model)
-                    LabeledContent("iOS version", value: DeviceInfo.systemVersion)
+
+                Section {
+                    Toggle("Haptic feedback", isOn: $haptics)
+                    Toggle("Confirm sensitive actions", isOn: $confirmActions)
+                    Toggle("Show device details on home", isOn: $showDeviceInfo)
+                } header: {
+                    Text("User experience")
+                }
+
+                Section {
+                    Toggle("Verbose logging", isOn: $verboseLogs)
+                    Button {
+                        showingInfo = true
+                    } label: {
+                        Label("About diagnostics and logs", systemImage: "info.circle")
+                    }
+                } header: {
+                    Text("Diagnostics")
+                } footer: {
+                    Text("Verbose logging is a preference placeholder; this build does not collect or export system logs.")
+                }
+
+                Section {
+                    LabeledContent("Device", value: DeviceInfo.model)
+                    LabeledContent("System", value: "\(DeviceInfo.systemName) \(DeviceInfo.systemVersion)")
                     LabeledContent("Violet version", value: DeviceInfo.appVersion)
+                } header: {
+                    Text("Device information")
+                }
+
+                Section {
+                    Button("Reset Violet settings", role: .destructive) {
+                        showingResetConfirmation = true
+                    }
+                } footer: {
+                    Text("Resets the preferences on this screen to their defaults.")
                 }
             }
             .navigationTitle("Settings")
@@ -418,6 +462,24 @@ private struct DopamineStyleSettings: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
                 }
+            }
+            .confirmationDialog("Reset all Violet settings?", isPresented: $showingResetConfirmation, titleVisibility: .visible) {
+                Button("Reset settings", role: .destructive) {
+                    packageManager = "Sileo"
+                    tweakInjection = true
+                    hideJailbreakStatus = false
+                    safeMode = false
+                    verboseLogs = false
+                    haptics = true
+                    confirmActions = true
+                    showDeviceInfo = true
+                }
+                Button("Cancel", role: .cancel) { }
+            }
+            .alert("Diagnostics", isPresented: $showingInfo) {
+                Button("OK", role: .cancel) { }
+            } message: {
+                Text("Violet currently reads only standard device information. These settings do not access protected files, run privileged commands, or create diagnostic reports.")
             }
         }
     }
