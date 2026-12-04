@@ -229,6 +229,7 @@ struct TerminalDashboardView: View {
 }
 
 struct DopamineDashboardView: View {
+    @AppStorage("violet.layout") private var selectedLayout = VioletLayout.dopamine.rawValue
     @State private var showingSettings = false
     @State private var showingCredits = false
     @State private var showingMessage = false
@@ -256,6 +257,34 @@ struct DopamineDashboardView: View {
 
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 22) {
+                    HStack {
+                        Spacer()
+                        Menu {
+                            ForEach(VioletLayout.allCases) { option in
+                                Button {
+                                    withAnimation(.easeInOut(duration: 0.2)) {
+                                        selectedLayout = option.rawValue
+                                    }
+                                } label: {
+                                    if selectedLayout == option.rawValue {
+                                        Label(option.rawValue, systemImage: "checkmark")
+                                    } else {
+                                        Text(option.rawValue)
+                                    }
+                                }
+                            }
+                        } label: {
+                            Label("Change layout", systemImage: "slider.horizontal.3")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 13)
+                                .padding(.vertical, 9)
+                                .background(.white.opacity(0.12), in: Capsule())
+                                .overlay(Capsule().stroke(.white.opacity(0.18), lineWidth: 1))
+                        }
+                    }
+                    .padding(.top, 8)
+
                     VStack(spacing: 9) {
                         ZStack {
                             Circle().fill(Color.violetAccent.opacity(0.22)).frame(width: 92, height: 92)
