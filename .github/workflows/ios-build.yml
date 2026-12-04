@@ -59,6 +59,7 @@ jobs:
             -sdk iphoneos \
             -configuration Release \
             -derivedDataPath build \
+            PRODUCT_BUNDLE_IDENTIFIER=dev.violet.jailbreakmanager \
             CODE_SIGNING_ALLOWED=NO \
             ASSETCATALOG_COMPILER_APPICON_NAME=AppIcon
 
@@ -66,15 +67,19 @@ jobs:
         run: |
           APP_PATH="build/Build/Products/Release-iphoneos/Violet.app"
           test -d "$APP_PATH"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier dev.violet.jailbreakmanager" "$APP_PATH/Info.plist"
+          ACTUAL_BUNDLE_ID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP_PATH/Info.plist")
+          echo "Built bundle identifier: $ACTUAL_BUNDLE_ID"
+          test "$ACTUAL_BUNDLE_ID" = "dev.violet.jailbreakmanager"
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/
-          zip -r Violet-unsigned.ipa Payload
+          zip -r Violet.ipa Payload
           rm -rf Payload
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Violet-unsigned-IPA
-          path: Violet-unsigned.ipa
+          name: Violet-IPA
+          path: Violet.ipa
           if-no-files-found: error
           retention-days: 14
