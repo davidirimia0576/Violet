@@ -31,7 +31,9 @@ extension Color {
 }
 
 struct RootView: View {
+    @AppStorage("violet.terms.accepted") private var termsAccepted = false
     @AppStorage("violet.layout") private var selectedLayout = VioletLayout.violet.rawValue
+    @State private var termsDeclined = false
 
     private var layout: VioletLayout {
         VioletLayout(rawValue: selectedLayout) ?? .violet
@@ -39,13 +41,24 @@ struct RootView: View {
 
     var body: some View {
         Group {
-            switch layout {
-            case .violet:
-                VioletMainLayout()
-            case .terminal:
-                TerminalMainLayout()
-            case .dopamine:
-                DopamineMainLayout()
+            if termsAccepted {
+                Group {
+                    switch layout {
+                    case .violet:
+                        VioletMainLayout()
+                    case .terminal:
+                        TerminalMainLayout()
+                    case .dopamine:
+                        DopamineMainLayout()
+                    }
+                }
+            } else if termsDeclined {
+                TermsDeclinedView()
+            } else {
+                TermsOfServiceView(
+                    onAccept: { termsAccepted = true },
+                    onDecline: { termsDeclined = true }
+                )
             }
         }
         .preferredColorScheme(.dark)
