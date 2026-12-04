@@ -21,6 +21,11 @@ struct AboutView: View {
                     infoRow("Status", "Pre-release prototype")
                 }
 
+                VioletPanel(title: "Credits") {
+                    infoRow("App creator", "David • @1_david.2024")
+                    infoRow("Exploit author", "Misa • @ilovejapuszko_")
+                }
+
                 Text("Not affiliated with Apple or Dopamine.")
                     .font(.caption)
                     .foregroundStyle(Color.violetMuted)
