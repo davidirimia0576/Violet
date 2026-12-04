@@ -18,7 +18,7 @@
             </Border>
             <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
               <TextBlock Text="Violet" FontSize="23" FontWeight="Bold"/>
-              <TextBlock Text="INJECTOR" FontSize="10" Foreground="{StaticResource VioletMuted}" CharacterSpacing="2"/>
+              <TextBlock Text="INJECTOR" FontSize="10" Foreground="{StaticResource VioletMuted}"/>
             </StackPanel>
           </StackPanel>
           <TextBlock Text="WORKSPACE" Foreground="{StaticResource VioletMuted}" FontSize="10" FontWeight="Bold" Margin="5,0,0,12"/>
@@ -42,7 +42,7 @@
 
     <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
       <StackPanel Margin="34,28,34,30">
-        <TextBlock Text="DASHBOARD" Foreground="{StaticResource VioletAccent}" FontSize="11" FontWeight="Bold" CharacterSpacing="2"/>
+        <TextBlock Text="DASHBOARD" Foreground="{StaticResource VioletAccent}" FontSize="11" FontWeight="Bold"/>
         <TextBlock Text="Welcome to Violet" FontSize="30" FontWeight="Bold" Margin="0,6,0,4"/>
         <TextBlock Text="A desktop workspace for device diagnostics and future, verified jailbreak tooling." Foreground="{StaticResource VioletMuted}" FontSize="13" Margin="0,0,0,24"/>
 
