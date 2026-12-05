@@ -260,6 +260,110 @@ struct DopamineDashboardView: View {
     }
 }
 
+private struct JailbreakInstallOptionsView: View {
+    @Environment(\\.dismiss) private var dismiss
+    @AppStorage("violet.install.procursus") private var installProcursus = true
+    @AppStorage("violet.install.sileo") private var installSileo = true
+    @AppStorage("violet.install.zebra") private var installZebra = false
+    @AppStorage("violet.install.tweakInjection") private var installTweakInjection = true
+    @AppStorage("violet.install.openssh") private var installOpenSSH = false
+    @State private var showingUnavailable = false
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Toggle(isOn: $installProcursus) {
+                        optionLabel("Procursus", detail: "Bootstrap environment and core command-line tools", symbol: "shippingbox.fill")
+                    }
+                } header: {
+                    Text("Bootstrap")
+                } footer: {
+                    Text("A bootstrap is required before package managers and many jailbreak components can work.")
+                }
+
+                Section {
+                    Toggle(isOn: $installSileo) {
+                        optionLabel("Sileo", detail: "Modern package manager", symbol: "shippingbox")
+                    }
+                    Toggle(isOn: $installZebra) {
+                        optionLabel("Zebra", detail: "Alternative package manager", symbol: "shippingbox")
+                    }
+                } header: {
+                    Text("Package managers")
+                } footer: {
+                    Text("You can select one or both. These choices are saved locally.")
+                }
+
+                Section {
+                    Toggle(isOn: $installTweakInjection) {
+                        optionLabel("Tweak injection (ElleKit)", detail: "Load compatible tweaks into supported processes", symbol: "puzzlepiece.extension")
+                    }
+                    Toggle(isOn: $installOpenSSH) {
+                        optionLabel("OpenSSH", detail: "Remote shell access over SSH", symbol: "terminal")
+                    }
+                } header: {
+                    Text("Additional components")
+                } footer: {
+                    Text("Component availability and compatibility depend on the eventual jailbreak and iOS version.")
+                }
+
+                Section {
+                    Label("Installation is not available yet", systemImage: "lock.fill")
+                        .font(.subheadline.weight(.semibold))
+                    Text("Violet is waiting for a verified exploit and a compatible installation method. This menu currently saves your preferences only; it does not install anything or modify your device.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .navigationTitle("Jailbreak options")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Save") { dismiss() }
+                        .fontWeight(.semibold)
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                Button {
+                    showingUnavailable = true
+                } label: {
+                    Text("Continue")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Color.violetAccent)
+                .padding(.horizontal)
+                .padding(.top, 8)
+                .background(.ultraThinMaterial)
+            }
+            .alert("Jailbreak unavailable", isPresented: $showingUnavailable) {
+                Button("OK", role: .cancel) { }
+            } message: {
+                Text("Your installation choices have been saved. Actual installation will be enabled only after Violet has a verified exploit and compatible installer.")
+            }
+        }
+        .preferredColorScheme(.dark)
+    }
+
+    private func optionLabel(_ title: String, detail: String, symbol: String) -> some View {
+        HStack(spacing: 11) {
+            Image(systemName: symbol)
+                .foregroundStyle(Color.violetAccent)
+                .frame(width: 24)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title).font(.body.weight(.medium))
+                Text(detail).font(.caption).foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
 private struct DopamineStyleSettings: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage("violet.dopamine.tweaks") private var tweakInjection = true
