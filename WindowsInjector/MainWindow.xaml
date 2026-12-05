@@ -4,6 +4,9 @@
         Title="Violet Injector" Height="760" Width="1180" MinHeight="680" MinWidth="980"
         WindowStartupLocation="CenterScreen" Background="{StaticResource VioletBackground}"
         Foreground="White" FontFamily="Segoe UI">
+  <Window.Icon>
+    <BitmapImage UriSource="pack://siteoforigin:,,,/violet-logo.png"/>
+  </Window.Icon>
   <Window.Resources>
     <Style x:Key="SectionLabel" TargetType="TextBlock">
       <Setter Property="Foreground" Value="#9E8EAF"/>
@@ -29,11 +32,8 @@
       <DockPanel Margin="18,22">
         <StackPanel DockPanel.Dock="Top">
           <StackPanel Orientation="Horizontal" Margin="1,0,0,42">
-            <Border Width="44" Height="44" CornerRadius="14" Background="#382052" BorderBrush="#8D5DC0" BorderThickness="1">
-              <Grid>
-                <Path Data="M 8,10 L 16,33 L 22,19 L 29,33 L 37,10" Stroke="#E3CEFF" StrokeThickness="3.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent"/>
-                <Ellipse Width="4" Height="4" Fill="#C49AFF" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,7,7,0"/>
-              </Grid>
+            <Border Width="48" Height="48" CornerRadius="12" Background="#21152F" BorderBrush="#49335E" BorderThickness="1" Padding="3">
+              <Image Source="pack://siteoforigin:,,,/violet-logo.png" Stretch="Uniform"/>
             </Border>
             <StackPanel Margin="12,1,0,0" VerticalAlignment="Center">
               <TextBlock Text="Violet" FontSize="22" FontWeight="Bold"/>
@@ -115,11 +115,8 @@
               <TextBlock Text="Research. Review. Prepare." FontSize="23" FontWeight="Bold" Margin="0,7,0,5"/>
               <TextBlock Text="Inspect release metadata and keep your research organised. Device operations are not enabled in this preview." Foreground="#C9BBD6" FontSize="11" TextWrapping="Wrap" MaxWidth="590" LineHeight="17"/>
             </StackPanel>
-            <Border Grid.Column="1" Width="82" Height="82" CornerRadius="24" Background="#4B2D69" BorderBrush="#956CC0" BorderThickness="1" Margin="20,0,2,0">
-              <Grid>
-                <Path Data="M 13,20 L 28,62 L 40,36 L 53,62 L 69,20" Stroke="#F0E4FF" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Fill="Transparent"/>
-                <Ellipse Width="7" Height="7" Fill="#D5B4FF" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,13,13,0"/>
-              </Grid>
+            <Border Grid.Column="1" Width="82" Height="82" CornerRadius="18" Background="#21152F" BorderBrush="#65458A" BorderThickness="1" Padding="5" Margin="20,0,2,0">
+              <Image Source="pack://siteoforigin:,,,/violet-logo.png" Stretch="Uniform"/>
             </Border>
           </Grid>
         </Border>
