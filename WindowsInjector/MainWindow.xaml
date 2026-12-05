@@ -1,109 +1,128 @@
 <Window x:Class="VioletInjector.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Violet Injector" Height="760" Width="1120" MinHeight="680" MinWidth="980"
+        Title="Violet Injector" Height="690" Width="1040" MinHeight="620" MinWidth="900"
         WindowStartupLocation="CenterScreen" Background="{StaticResource VioletBackground}"
-        Foreground="White">
+        Foreground="White" FontFamily="Segoe UI">
   <Grid>
-    <Grid.ColumnDefinitions>
-      <ColumnDefinition Width="235"/>
-      <ColumnDefinition Width="*"/>
-    </Grid.ColumnDefinitions>
-    <Border Grid.Column="0" Background="#160D25" BorderBrush="#38244E" BorderThickness="0,0,1,0">
-      <DockPanel Margin="20">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="210"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Border Grid.Column="0" Background="#150D22" BorderBrush="#30213F" BorderThickness="0,0,1,0">
+      <DockPanel Margin="17,20">
         <StackPanel DockPanel.Dock="Top">
-          <StackPanel Orientation="Horizontal" Margin="0,8,0,30">
-            <Border Width="42" Height="42" CornerRadius="13" Background="#593482" VerticalAlignment="Center">
-              <TextBlock Text="V" FontSize="27" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <StackPanel Orientation="Horizontal" Margin="2,0,0,34">
+            <Border Width="40" Height="40" CornerRadius="13" Background="#7545A7">
+              <TextBlock Text="V" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
-            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-              <TextBlock Text="Violet" FontSize="23" FontWeight="Bold"/>
-              <TextBlock Text="INJECTOR" FontSize="10" Foreground="{StaticResource VioletMuted}"/>
+            <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+              <TextBlock Text="Violet" FontSize="21" FontWeight="Bold"/>
+              <TextBlock Text="INJECTOR" FontSize="9" Foreground="{StaticResource VioletMuted}" FontWeight="Bold"/>
             </StackPanel>
           </StackPanel>
-          <TextBlock Text="WORKSPACE" Foreground="{StaticResource VioletMuted}" FontSize="10" FontWeight="Bold" Margin="5,0,0,12"/>
-          <Button Content="◈   Dashboard" HorizontalContentAlignment="Left" Background="#39204F" BorderBrush="#8C5DC0" Margin="0,0,0,7"/>
-          <Button Content="▣   Device" HorizontalContentAlignment="Left" Background="Transparent" BorderBrush="Transparent" Margin="0,0,0,7"/>
-          <Button Content="⇧   Payloads" HorizontalContentAlignment="Left" Background="Transparent" BorderBrush="Transparent" Margin="0,0,0,7"/>
-          <Button Content="☷   Activity log" HorizontalContentAlignment="Left" Background="Transparent" BorderBrush="Transparent"/>
+          <TextBlock Text="MAIN MENU" Foreground="#827493" FontSize="9" FontWeight="Bold" Margin="5,0,0,10"/>
+          <Border Background="#38234F" CornerRadius="8" Padding="11,10" Margin="0,0,0,7">
+            <TextBlock Text="◈   Overview" FontSize="12" FontWeight="SemiBold"/>
+          </Border>
+          <TextBlock Text="▣   Device" Foreground="#C1B6D0" FontSize="12" Margin="11,10"/>
+          <TextBlock Text="⇧   Payload inspection" Foreground="#C1B6D0" FontSize="12" Margin="11,10"/>
+          <TextBlock Text="☷   Activity" Foreground="#C1B6D0" FontSize="12" Margin="11,10"/>
         </StackPanel>
-        <StackPanel DockPanel.Dock="Bottom" Margin="0,0,0,5">
-          <Border Background="#261A35" CornerRadius="10" Padding="12">
+        <StackPanel DockPanel.Dock="Bottom">
+          <Border Background="#241832" BorderBrush="#3B2A4F" BorderThickness="1" CornerRadius="9" Padding="11">
             <StackPanel>
-              <TextBlock Text="RELEASE CHANNEL" Foreground="{StaticResource VioletMuted}" FontSize="10" FontWeight="Bold"/>
-              <TextBlock Text="Research / Preview" Margin="0,5,0,0" FontWeight="SemiBold"/>
-              <TextBlock Text="Exploit integration disabled" Foreground="#D6B8FF" FontSize="11" Margin="0,4,0,0"/>
+              <TextBlock Text="PREVIEW BUILD" Foreground="#B58AFF" FontSize="9" FontWeight="Bold"/>
+              <TextBlock Text="Research mode" FontSize="12" FontWeight="SemiBold" Margin="0,5,0,2"/>
+              <TextBlock Text="Exploit execution is disabled." Foreground="{StaticResource VioletMuted}" FontSize="10" TextWrapping="Wrap"/>
             </StackPanel>
           </Border>
-          <TextBlock Text="Violet Injector • Windows x64" Foreground="#847A91" FontSize="10" Margin="2,14,0,0"/>
+          <TextBlock Text="Violet Injector  •  Windows x64" Foreground="#81758F" FontSize="9" Margin="2,13,0,0"/>
         </StackPanel>
       </DockPanel>
     </Border>
 
     <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
-      <StackPanel Margin="34,28,34,30">
-        <TextBlock Text="DASHBOARD" Foreground="{StaticResource VioletAccent}" FontSize="11" FontWeight="Bold"/>
-        <TextBlock Text="Welcome to Violet" FontSize="30" FontWeight="Bold" Margin="0,6,0,4"/>
-        <TextBlock Text="A desktop workspace for device diagnostics and future, verified jailbreak tooling." Foreground="{StaticResource VioletMuted}" FontSize="13" Margin="0,0,0,24"/>
+      <StackPanel Margin="27,24,27,24">
+        <DockPanel Margin="0,0,0,20">
+          <StackPanel>
+            <TextBlock Text="WORKSPACE / OVERVIEW" Foreground="{StaticResource VioletAccent}" FontSize="9" FontWeight="Bold"/>
+            <TextBlock Text="Welcome to Violet" FontSize="27" FontWeight="Bold" Margin="0,5,0,2"/>
+            <TextBlock Text="Your desktop companion for verified device research." Foreground="{StaticResource VioletMuted}" FontSize="11"/>
+          </StackPanel>
+          <Border DockPanel.Dock="Right" Background="#241832" BorderBrush="#49345F" BorderThickness="1" CornerRadius="15" Padding="10,6" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal">
+              <Ellipse Width="7" Height="7" Fill="#C39BFF" Margin="0,0,7,0"/>
+              <TextBlock Text="PREVIEW" FontSize="9" FontWeight="Bold" Foreground="#DCCAFF"/>
+            </StackPanel>
+          </Border>
+        </DockPanel>
 
-        <Border Background="#2A1B3B" BorderBrush="#76519A" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,0,20">
+        <Border Background="#2A1B3B" BorderBrush="#65468A" BorderThickness="1" CornerRadius="10" Padding="13" Margin="0,0,0,15">
           <DockPanel>
-            <TextBlock Text="!" FontSize="23" FontWeight="Bold" Foreground="#D8B7FF" Width="34" VerticalAlignment="Center"/>
-            <StackPanel>
-              <TextBlock Text="Exploit integration is not available yet" FontWeight="SemiBold" FontSize="14"/>
-              <TextBlock Text="No exploit or payload will run in this preview. Wait for the release to be inspected and verified." Foreground="{StaticResource VioletMuted}" TextWrapping="Wrap" FontSize="12" Margin="0,4,0,0"/>
+            <Border Width="28" Height="28" CornerRadius="8" Background="#51346F" Margin="0,0,11,0">
+              <TextBlock Text="!" FontWeight="Bold" Foreground="#E3CFFF" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="Exploit integration is not available yet" FontSize="12" FontWeight="SemiBold"/>
+              <TextBlock Text="Selected files are inspected only. Nothing is executed or injected in this preview." Foreground="{StaticResource VioletMuted}" FontSize="10" TextWrapping="Wrap" Margin="0,3,0,0"/>
             </StackPanel>
           </DockPanel>
         </Border>
 
-        <Grid Margin="0,0,0,18">
-          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
-          <Border Grid.Column="0" Background="{StaticResource VioletPanel}" CornerRadius="12" Padding="18">
+        <Grid Margin="0,0,0,15">
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Border Grid.Column="0" Background="{StaticResource VioletPanel}" BorderBrush="#342344" BorderThickness="1" CornerRadius="10" Padding="14">
             <StackPanel>
-              <TextBlock Text="DEVICE CONNECTION" Foreground="{StaticResource VioletMuted}" FontSize="10" FontWeight="Bold"/>
-              <TextBlock Text="Not connected" FontSize="20" FontWeight="SemiBold" Margin="0,10,0,3"/>
-              <TextBlock Text="Connect an iPhone by USB" Foreground="{StaticResource VioletMuted}" FontSize="12"/>
+              <TextBlock Text="DEVICE CONNECTION" Foreground="{StaticResource VioletMuted}" FontSize="9" FontWeight="Bold"/>
+              <StackPanel Orientation="Horizontal" Margin="0,9,0,3">
+                <Ellipse Width="7" Height="7" Fill="#8D7C9E" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBlock Text="Not connected" FontSize="16" FontWeight="SemiBold"/>
+              </StackPanel>
+              <TextBlock Text="Connect an iPhone by USB" Foreground="{StaticResource VioletMuted}" FontSize="10"/>
             </StackPanel>
           </Border>
-          <Border Grid.Column="2" Background="{StaticResource VioletPanel}" CornerRadius="12" Padding="18">
+          <Border Grid.Column="2" Background="{StaticResource VioletPanel}" BorderBrush="#342344" BorderThickness="1" CornerRadius="10" Padding="14">
             <StackPanel>
-              <TextBlock Text="EXPLOIT STATUS" Foreground="{StaticResource VioletMuted}" FontSize="10" FontWeight="Bold"/>
-              <TextBlock Text="Awaiting review" FontSize="20" FontWeight="SemiBold" Margin="0,10,0,3"/>
-              <TextBlock Text="Compatibility not yet established" Foreground="{StaticResource VioletMuted}" FontSize="12"/>
+              <TextBlock Text="EXPLOIT STATUS" Foreground="{StaticResource VioletMuted}" FontSize="9" FontWeight="Bold"/>
+              <TextBlock Text="Awaiting review" FontSize="16" FontWeight="SemiBold" Margin="0,9,0,3"/>
+              <TextBlock Text="Compatibility not established" Foreground="{StaticResource VioletMuted}" FontSize="10"/>
             </StackPanel>
           </Border>
         </Grid>
 
-        <Border Background="{StaticResource VioletPanel}" CornerRadius="12" Padding="20" Margin="0,0,0,18">
+        <Border Background="{StaticResource VioletPanel}" BorderBrush="#342344" BorderThickness="1" CornerRadius="10" Padding="16" Margin="0,0,0,14">
           <StackPanel>
-            <TextBlock Text="DEVICE DETAILS" FontSize="14" FontWeight="SemiBold"/>
-            <Grid Margin="0,15,0,0">
-              <Grid.ColumnDefinitions><ColumnDefinition Width="150"/><ColumnDefinition/></Grid.ColumnDefinitions>
-              <Grid.RowDefinitions><RowDefinition Height="34"/><RowDefinition Height="34"/><RowDefinition Height="34"/></Grid.RowDefinitions>
-              <TextBlock Text="Model" Foreground="{StaticResource VioletMuted}"/><TextBlock Grid.Column="1" Text="—"/>
-              <TextBlock Grid.Row="1" Text="iOS version" Foreground="{StaticResource VioletMuted}"/><TextBlock Grid.Row="1" Grid.Column="1" Text="—"/>
-              <TextBlock Grid.Row="2" Text="Connection" Foreground="{StaticResource VioletMuted}"/><TextBlock Grid.Row="2" Grid.Column="1" Text="Waiting for device"/>
+            <DockPanel>
+              <TextBlock Text="DEVICE DETAILS" FontSize="12" FontWeight="SemiBold"/>
+              <TextBlock Text="Waiting for device" Foreground="{StaticResource VioletMuted}" FontSize="10" DockPanel.Dock="Right"/>
+            </DockPanel>
+            <Grid Margin="0,12,0,0">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="120"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Grid.RowDefinitions><RowDefinition Height="25"/><RowDefinition Height="25"/><RowDefinition Height="25"/></Grid.RowDefinitions>
+              <TextBlock Text="Model" Foreground="{StaticResource VioletMuted}" FontSize="10"/><TextBlock Grid.Column="1" Text="—" FontSize="10"/>
+              <TextBlock Grid.Row="1" Text="iOS version" Foreground="{StaticResource VioletMuted}" FontSize="10"/><TextBlock Grid.Row="1" Grid.Column="1" Text="—" FontSize="10"/>
+              <TextBlock Grid.Row="2" Text="Connection" Foreground="{StaticResource VioletMuted}" FontSize="10"/><TextBlock Grid.Row="2" Grid.Column="1" Text="Not detected" FontSize="10"/>
             </Grid>
           </StackPanel>
         </Border>
 
-        <Border Background="{StaticResource VioletPanel}" CornerRadius="12" Padding="20" Margin="0,0,0,18">
+        <Border Background="{StaticResource VioletPanel}" BorderBrush="#342344" BorderThickness="1" CornerRadius="10" Padding="16">
           <StackPanel>
-            <TextBlock Text="PAYLOAD" FontSize="14" FontWeight="SemiBold"/>
-            <TextBlock Text="Select a release file to inspect its metadata. Execution is deliberately unavailable in this preview." Foreground="{StaticResource VioletMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,6,0,14"/>
             <DockPanel>
-              <TextBox x:Name="PayloadPath" IsReadOnly="True" Text="No file selected" Background="#170E24" Foreground="#CFC4DD" BorderBrush="#49335E" Padding="10" VerticalContentAlignment="Center"/>
-              <Button Content="Browse…" Click="BrowsePayload_Click" Margin="10,0,0,0"/>
+              <TextBlock Text="PAYLOAD INSPECTION" FontSize="12" FontWeight="SemiBold"/>
+              <TextBlock Text="LOCAL ONLY" Foreground="#B58AFF" FontSize="9" FontWeight="Bold" DockPanel.Dock="Right"/>
             </DockPanel>
-            <TextBlock x:Name="PayloadStatus" Text="No file has been inspected." Foreground="{StaticResource VioletMuted}" FontSize="11" Margin="0,9,0,0"/>
+            <TextBlock Text="Choose a release file to inspect its basic metadata. The file will not be loaded or executed." Foreground="{StaticResource VioletMuted}" FontSize="10" TextWrapping="Wrap" Margin="0,6,0,12"/>
+            <DockPanel>
+              <TextBox x:Name="PayloadPath" IsReadOnly="True" Text="No file selected" Background="#170E24" Foreground="#D7CBE5" BorderBrush="#49335E" Padding="9" FontSize="10" VerticalContentAlignment="Center"/>
+              <Button Content="Browse…" Click="BrowsePayload_Click" Margin="8,0,0,0" Padding="12,8"/>
+            </DockPanel>
+            <TextBlock x:Name="PayloadStatus" Text="No file has been inspected." Foreground="{StaticResource VioletMuted}" FontSize="10" Margin="0,8,0,0" TextWrapping="Wrap"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,13,0,0">
+              <Button Content="Inspect file" Click="Inspect_Click" Background="#7040A0" Padding="15,8"/>
+              <Button Content="Start exploit / inject" IsEnabled="False" Background="#33283D" BorderBrush="#51445F" Margin="8,0,0,0" Padding="15,8" ToolTip="Disabled until a release is reviewed and a safe, supported integration is implemented."/>
+            </StackPanel>
           </StackPanel>
         </Border>
-
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-          <Button Content="Inspect selected file" Click="Inspect_Click" Background="#7040A0"/>
-          <Button Content="Start exploit / inject" IsEnabled="False" Background="#33283D" BorderBrush="#51445F" Margin="10,0,0,0" ToolTip="Disabled until a release is reviewed and a safe, supported integration is implemented."/>
-        </StackPanel>
-        <TextBlock Text="Violet is an independent project. This preview does not exploit, jailbreak, modify, or inject into connected devices." Foreground="#887E96" FontSize="10" TextWrapping="Wrap" Margin="0,22,0,0"/>
+        <TextBlock Text="Independent project • This preview does not jailbreak, modify, or inject into devices." Foreground="#81758F" FontSize="9" TextWrapping="Wrap" Margin="2,14,0,0"/>
       </StackPanel>
     </ScrollViewer>
   </Grid>
