@@ -28,6 +28,54 @@ struct PackageManagersView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     VioletHeader(subtitle: "Package & app installation tools")
 
+                    VioletPanel(title: "Bootstrap environment") {
+                        HStack(alignment: .top, spacing: 12) {
+                            Image(systemName: "shippingbox.fill")
+                                .font(.title2)
+                                .foregroundStyle(Color.violetAccent)
+                                .frame(width: 44, height: 44)
+                                .background(Color.violetAccent.opacity(0.14), in: RoundedRectangle(cornerRadius: 13))
+                            VStack(alignment: .leading, spacing: 5) {
+                                HStack {
+                                    Text("Procursus").font(.headline).foregroundStyle(.white)
+                                    Spacer()
+                                    Text("PLANNED").font(.caption2.bold()).tracking(0.7)
+                                        .foregroundStyle(.orange)
+                                }
+                                Text("Modern open-source bootstrap for Darwin-based systems. Designed to provide core Unix tools and support package managers such as Sileo and Zebra.")
+                                    .font(.caption).foregroundStyle(Color.violetMuted)
+                                Link("Official Procursus project ↗", destination: URL(string: "https://github.com/ProcursusTeam/Procursus")!)
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(Color.violetAccent)
+                            }
+                        }
+                        .padding(.vertical, 4)
+
+                        HStack(spacing: 9) {
+                            Image(systemName: "hourglass")
+                                .foregroundStyle(.orange)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("Waiting for exploit integration")
+                                    .font(.subheadline.weight(.semibold)).foregroundStyle(.white)
+                                Text("Violet cannot install Procursus yet. A compatible exploit, device-specific installation method and verified bootstrap package are required first.")
+                                    .font(.caption).foregroundStyle(Color.violetMuted)
+                            }
+                        }
+                        .padding(12)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color.white.opacity(0.045), in: RoundedRectangle(cornerRadius: 14))
+
+                        Button {} label: {
+                            Label("Bootstrap installer unavailable", systemImage: "lock.fill")
+                                .font(.subheadline.weight(.semibold))
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 12)
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(Color.violetAccent)
+                        .disabled(true)
+                    }
+
                     VioletPanel(title: "Package managers") {
                         Text("These manage tweak and package repositories after a compatible jailbreak bootstrap is installed.")
                             .font(.footnote).foregroundStyle(Color.violetMuted)
