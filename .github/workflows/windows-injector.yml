@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "WindowsInjector/**"
+      - "violet-logo.png"
       - ".github/workflows/windows-injector.yml"
   workflow_dispatch:
 
@@ -27,6 +28,10 @@ jobs:
       # Users need the .NET 8 Desktop Runtime on Windows.
       - name: Publish compact Windows x64 app
         run: dotnet publish WindowsInjector/VioletInjector.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish
+
+      - name: Include original Violet logo
+        shell: pwsh
+        run: Copy-Item violet-logo.png publish/violet-logo.png
 
       - name: Upload Windows x64 build
         uses: actions/upload-artifact@v4
