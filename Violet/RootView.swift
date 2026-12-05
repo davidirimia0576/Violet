@@ -178,7 +178,7 @@ struct DopamineDashboardView: View {
                             showingInstallOptions = true
                         } label: {
                             HStack(spacing: 10) {
-                                Image(systemName: "jailbreak")
+                                Image(systemName: "bolt.fill")
                                 Text("Jailbreak")
                             }
                             .font(.system(size: 17, weight: .semibold))
@@ -261,7 +261,7 @@ struct DopamineDashboardView: View {
 }
 
 private struct JailbreakInstallOptionsView: View {
-    @Environment(\\.dismiss) private var dismiss
+    @Environment(\.dismiss) private var dismiss
     @AppStorage("violet.install.procursus") private var installProcursus = true
     @AppStorage("violet.install.sileo") private var installSileo = true
     @AppStorage("violet.install.zebra") private var installZebra = false
