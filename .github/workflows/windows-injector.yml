@@ -7,6 +7,10 @@ on:
       - ".github/workflows/windows-injector.yml"
   workflow_dispatch:
 
+concurrency:
+  group: violet-windows-injector
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: windows-latest
@@ -20,9 +24,9 @@ jobs:
           dotnet-version: "8.0.x"
 
       # Framework-dependent publishing keeps the download small.
-      # Users need the .NET 8 Desktop Runtime installed on Windows.
+      # Users need the .NET 8 Desktop Runtime on Windows.
       - name: Publish compact Windows x64 app
-        run: dotnet publish WindowsInjector/VioletInjector.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o publish
+        run: dotnet publish WindowsInjector/VioletInjector.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish
 
       - name: Upload Windows x64 build
         uses: actions/upload-artifact@v4
