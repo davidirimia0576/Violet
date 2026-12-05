@@ -88,6 +88,7 @@ struct DopamineDashboardView: View {
     @State private var showingSettings = false
     @State private var showingCredits = false
     @State private var showingMessage = false
+    @State private var showingInstallOptions = false
     @State private var message = ""
 
     private let menu: [(String, String, String)] = [
@@ -174,12 +175,11 @@ struct DopamineDashboardView: View {
 
                     VStack(spacing: 9) {
                         Button {
-                            message = "The jailbreak engine has not been implemented. Violet is currently an interface prototype and cannot jailbreak this device."
-                            showingMessage = true
+                            showingInstallOptions = true
                         } label: {
                             HStack(spacing: 10) {
-                                Image(systemName: "lock")
-                                Text("Jailbreak unavailable")
+                                Image(systemName: "jailbreak")
+                                Text("Jailbreak")
                             }
                             .font(.system(size: 17, weight: .semibold))
                             .foregroundStyle(.white.opacity(0.92))
@@ -188,7 +188,7 @@ struct DopamineDashboardView: View {
                             .background(Color.violetAccent.opacity(0.30), in: Capsule())
                             .overlay(Capsule().stroke(Color.violetAccent.opacity(0.55), lineWidth: 1))
                         }
-                        Text("Prototype only • No jailbreak is active")
+                        Text("Choose which components Violet should prepare to install")
                             .font(.caption2)
                             .foregroundStyle(.white.opacity(0.58))
                     }
@@ -202,6 +202,9 @@ struct DopamineDashboardView: View {
         }
         .sheet(isPresented: $showingSettings) {
             DopamineStyleSettings()
+        }
+        .sheet(isPresented: $showingInstallOptions) {
+            JailbreakInstallOptionsView()
         }
         .sheet(isPresented: $showingCredits) {
             NavigationStack {
