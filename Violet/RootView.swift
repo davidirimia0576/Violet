@@ -267,6 +267,11 @@ private struct JailbreakInstallOptionsView: View {
     @AppStorage("violet.install.zebra") private var installZebra = false
     @AppStorage("violet.install.tweakInjection") private var installTweakInjection = true
     @AppStorage("violet.install.openssh") private var installOpenSSH = false
+    @AppStorage("violet.install.trollstore") private var installTrollStore = false
+    @AppStorage("violet.install.trollstoreLite") private var installTrollStoreLite = false
+    @AppStorage("violet.install.newterm3") private var installNewTerm3 = false
+    @AppStorage("violet.install.gestaltSuper") private var installGestaltSuper = false
+    @AppStorage("violet.install.filza") private var installFilza = false
     @State private var showingUnavailable = false
 
     var body: some View {
@@ -306,6 +311,35 @@ private struct JailbreakInstallOptionsView: View {
                     Text("Additional components")
                 } footer: {
                     Text("Component availability and compatibility depend on the eventual jailbreak and iOS version.")
+                }
+
+                Section {
+                    Toggle(isOn: $installTrollStore) {
+                        optionLabel("TrollStore", detail: "Persistent IPA installer (firmware compatibility required)", symbol: "app.badge.checkmark")
+                    }
+                    Toggle(isOn: $installTrollStoreLite) {
+                        optionLabel("TrollStore Lite", detail: "Jailbreak-dependent IPA installer variant", symbol: "app.badge")
+                    }
+                } header: {
+                    Text("IPA installation")
+                } footer: {
+                    Text("TrollStore and TrollStore Lite have different requirements. Neither is confirmed compatible with iOS 27; selecting them does not install or enable signing.")
+                }
+
+                Section {
+                    Toggle(isOn: $installNewTerm3) {
+                        optionLabel("NewTerm 3 Beta", detail: "On-device terminal emulator", symbol: "terminal")
+                    }
+                    Toggle(isOn: $installGestaltSuper) {
+                        optionLabel("Gestalt Super", detail: "Device configuration and customisation utility", symbol: "slider.horizontal.3")
+                    }
+                    Toggle(isOn: $installFilza) {
+                        optionLabel("Filza", detail: "On-device file manager", symbol: "folder")
+                    }
+                } header: {
+                    Text("Extra utilities")
+                } footer: {
+                    Text("These tools require compatible builds and the appropriate jailbreak environment. iOS 27 support has not been verified.")
                 }
 
                 Section {
