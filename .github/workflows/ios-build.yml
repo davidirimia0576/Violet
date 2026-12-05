@@ -4,6 +4,15 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - "Violet/**"
+      - "project.yml"
+      - "violet-logo.png"
+      - ".github/workflows/ios-build.yml"
+
+concurrency:
+  group: violet-ios-build
+  cancel-in-progress: true
 
 jobs:
   build:
