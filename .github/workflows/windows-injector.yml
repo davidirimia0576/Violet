@@ -50,6 +50,10 @@ jobs:
             } finally { $bitmap.Dispose() }
           } finally { $source.Dispose() }
 
+      - name: Remove debug symbols from release
+        shell: pwsh
+        run: Remove-Item -Path "publish\\*.pdb" -Force -ErrorAction SilentlyContinue
+
       - name: Upload Windows x64 build
         uses: actions/upload-artifact@v4
         with:
