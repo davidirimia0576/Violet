@@ -36,7 +36,7 @@
               </Grid>
             </Border>
             <StackPanel Margin="12,1,0,0" VerticalAlignment="Center">
-              <TextBlock Text="Violet" FontSize="22" FontWeight="Bold" LetterSpacing="0.5"/>
+              <TextBlock Text="Violet" FontSize="22" FontWeight="Bold"/>
               <TextBlock Text="INJECTOR" FontSize="9" Foreground="#B89BD4" FontWeight="Bold" Margin="1,1,0,0"/>
             </StackPanel>
           </StackPanel>
